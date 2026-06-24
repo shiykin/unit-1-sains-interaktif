@@ -1,0 +1,680 @@
+<!doctype html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Unit 1 Sains KSSR - Kemahiran Saintifik</title>
+  <style>
+    :root {
+      --ink: #17324d;
+      --paper: #fffaf0;
+      --teal: #00a6a6;
+      --blue: #2777d9;
+      --coral: #ff6b5e;
+      --sun: #ffd84d;
+      --leaf: #53b86a;
+      --violet: #7b61ff;
+      --shadow: 0 18px 36px rgba(23, 50, 77, .16);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Arial Rounded MT Bold", "Trebuchet MS", Arial, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 12% 8%, rgba(255, 216, 77, .42), transparent 26%),
+        radial-gradient(circle at 88% 15%, rgba(0, 166, 166, .24), transparent 24%),
+        linear-gradient(135deg, #fff7dc 0%, #e9fbff 45%, #f4f0ff 100%);
+      min-height: 100vh;
+      font-size: 22px;
+    }
+
+    button {
+      font: inherit;
+      border: 0;
+      cursor: pointer;
+      transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
+    }
+
+    button:hover, button:focus-visible {
+      transform: translateY(-2px) scale(1.02);
+      filter: saturate(1.08);
+      outline: 4px solid rgba(255, 216, 77, .8);
+      outline-offset: 3px;
+    }
+
+    .hero {
+      position: relative;
+      min-height: 86vh;
+      display: grid;
+      align-items: end;
+      background:
+        linear-gradient(to bottom, rgba(12, 25, 44, .12), rgba(12, 25, 44, .72)),
+        url("assets/kelas-sains-unit-1.png") center/cover no-repeat;
+      overflow: hidden;
+    }
+
+    .hero-inner {
+      width: min(1120px, calc(100% - 36px));
+      margin: 0 auto;
+      padding: 54px 0 46px;
+      color: white;
+      text-shadow: 0 3px 12px rgba(0, 0, 0, .35);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: rgba(255, 216, 77, .96);
+      color: #563b00;
+      font-size: clamp(18px, 2.4vw, 28px);
+      text-shadow: none;
+      box-shadow: var(--shadow);
+    }
+
+    h1 {
+      margin: 20px 0 12px;
+      max-width: 900px;
+      font-size: clamp(46px, 8vw, 92px);
+      line-height: .98;
+      letter-spacing: 0;
+    }
+
+    .hero p {
+      max-width: 860px;
+      margin: 0 0 24px;
+      font-size: clamp(24px, 3.4vw, 42px);
+      line-height: 1.2;
+      font-weight: 800;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .primary-btn, .sound-btn {
+      min-height: 64px;
+      border-radius: 20px;
+      padding: 14px 22px;
+      color: #11233a;
+      box-shadow: var(--shadow);
+      font-weight: 900;
+    }
+
+    .primary-btn { background: var(--sun); }
+    .sound-btn { background: white; }
+
+    main {
+      width: min(1120px, calc(100% - 30px));
+      margin: 0 auto;
+      padding: 28px 0 56px;
+    }
+
+    section {
+      margin: 28px 0;
+      padding: 26px;
+      border-radius: 28px;
+      background: rgba(255, 255, 255, .82);
+      box-shadow: var(--shadow);
+      border: 4px solid rgba(255, 255, 255, .9);
+    }
+
+    h2 {
+      margin: 0 0 18px;
+      font-size: clamp(34px, 5vw, 56px);
+      letter-spacing: 0;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .skill-card {
+      min-height: 210px;
+      padding: 18px;
+      border-radius: 22px;
+      color: white;
+      box-shadow: var(--shadow);
+      display: grid;
+      align-content: space-between;
+      text-align: left;
+    }
+
+    .skill-card:nth-child(1) { background: linear-gradient(160deg, var(--teal), #17c9bd); }
+    .skill-card:nth-child(2) { background: linear-gradient(160deg, var(--coral), #ff9a5a); }
+    .skill-card:nth-child(3) { background: linear-gradient(160deg, var(--blue), #5fb0ff); }
+    .skill-card:nth-child(4) { background: linear-gradient(160deg, var(--violet), #ad72ff); }
+
+    .icon {
+      font-size: 56px;
+      line-height: 1;
+    }
+
+    .skill-card strong {
+      display: block;
+      margin-top: 10px;
+      font-size: 30px;
+      line-height: 1.05;
+    }
+
+    .skill-card span {
+      display: none;
+      margin-top: 12px;
+      font-size: 22px;
+      line-height: 1.22;
+      color: rgba(255, 255, 255, .96);
+    }
+
+    .skill-card.open span { display: block; }
+
+    .mission {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .mission-panel {
+      padding: 22px;
+      border-radius: 24px;
+      background: #f8fdff;
+      border: 4px dashed rgba(0, 166, 166, .35);
+    }
+
+    .specimen {
+      min-height: 260px;
+      display: grid;
+      place-items: center;
+      border-radius: 22px;
+      background:
+        radial-gradient(circle at 50% 48%, rgba(255, 255, 255, .95) 0 28%, transparent 29%),
+        linear-gradient(135deg, #dff9e8, #e8f3ff);
+      border: 5px solid #b8e8cb;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .plant {
+      width: 168px;
+      height: 168px;
+      position: relative;
+    }
+
+    .stem {
+      position: absolute;
+      left: 78px;
+      top: 42px;
+      width: 14px;
+      height: 112px;
+      border-radius: 14px;
+      background: #2b8b4a;
+    }
+
+    .leaf {
+      position: absolute;
+      width: 84px;
+      height: 52px;
+      border-radius: 80px 6px 80px 6px;
+      background: var(--leaf);
+      border: 4px solid #1f7d3b;
+    }
+
+    .leaf.one { left: 18px; top: 46px; transform: rotate(-22deg); }
+    .leaf.two { right: 18px; top: 64px; transform: rotate(28deg) scaleX(-1); }
+    .leaf.three { left: 34px; top: 98px; transform: rotate(-10deg); }
+
+    .magnifier {
+      position: absolute;
+      right: 28px;
+      top: 34px;
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      border: 10px solid #2777d9;
+      background: rgba(255, 255, 255, .42);
+      transform: rotate(-12deg);
+      animation: inspect 3.8s ease-in-out infinite;
+    }
+
+    .magnifier::after {
+      content: "";
+      position: absolute;
+      right: -42px;
+      bottom: -30px;
+      width: 64px;
+      height: 14px;
+      border-radius: 16px;
+      background: #2777d9;
+      transform: rotate(45deg);
+    }
+
+    @keyframes inspect {
+      0%, 100% { transform: translate(-6px, 0) rotate(-12deg); }
+      50% { transform: translate(-42px, 38px) rotate(-12deg); }
+    }
+
+    .checklist {
+      display: grid;
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .check {
+      display: grid;
+      grid-template-columns: 34px 1fr;
+      gap: 12px;
+      align-items: center;
+      padding: 14px;
+      border-radius: 18px;
+      background: #fff7dc;
+      font-size: 24px;
+      font-weight: 900;
+    }
+
+    input[type="checkbox"] {
+      width: 30px;
+      height: 30px;
+      accent-color: var(--leaf);
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .option {
+      min-height: 86px;
+      padding: 16px;
+      border-radius: 20px;
+      background: white;
+      border: 4px solid #cde8ff;
+      box-shadow: 0 10px 22px rgba(23, 50, 77, .1);
+      color: var(--ink);
+      font-weight: 900;
+      text-align: left;
+    }
+
+    .option.correct { background: #dff9e8; border-color: var(--leaf); }
+    .option.wrong { background: #ffe6e2; border-color: var(--coral); }
+
+    .quiz-top {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .quiz-pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 52px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: #e9fbff;
+      border: 3px solid #bfeeff;
+      font-size: 24px;
+      font-weight: 900;
+    }
+
+    .quiz-question {
+      min-height: 92px;
+      padding: 18px;
+      border-radius: 22px;
+      background: #fff7dc;
+      border: 4px solid rgba(255, 216, 77, .8);
+      font-size: clamp(26px, 4vw, 40px);
+      line-height: 1.18;
+      font-weight: 900;
+    }
+
+    .feedback {
+      min-height: 48px;
+      margin-top: 16px;
+      font-size: 30px;
+      font-weight: 900;
+      color: #0d6b43;
+    }
+
+    .next-btn {
+      display: none;
+      margin-top: 16px;
+      min-height: 62px;
+      border-radius: 18px;
+      padding: 14px 22px;
+      background: var(--violet);
+      color: white;
+      box-shadow: var(--shadow);
+      font-weight: 900;
+    }
+
+    .next-btn.show { display: inline-flex; }
+
+    .footer-note {
+      font-size: 18px;
+      line-height: 1.35;
+      color: #465a70;
+    }
+
+    @media (max-width: 860px) {
+      body { font-size: 20px; }
+      .skills-grid, .mission, .quiz-options { grid-template-columns: 1fr; }
+      .hero { min-height: 78vh; }
+      section { padding: 18px; border-radius: 22px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="badge">Unit 1 Sains KSSR/KPM</div>
+      <h1>Kemahiran Saintifik</h1>
+      <p>Jom jadi saintis muda: perhati, ukur, ramal, catat dan uji dengan selamat.</p>
+      <div class="hero-actions">
+        <button class="primary-btn" onclick="jumpToActivity()">Mula Aktiviti</button>
+        <button class="sound-btn" id="soundToggle" onclick="toggleSound()">Bunyi: Hidup</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="activity">
+    <section>
+      <h2>Kad Kemahiran</h2>
+      <div class="skills-grid">
+        <button class="skill-card" onclick="openCard(this, 'observe')">
+          <div class="icon">🔍</div>
+          <strong>Memerhati</strong>
+          <span>Gunakan deria untuk melihat warna, bentuk, saiz, bau atau tekstur.</span>
+        </button>
+        <button class="skill-card" onclick="openCard(this, 'measure')">
+          <div class="icon">📏</div>
+          <strong>Mengukur</strong>
+          <span>Gunakan alat yang sesuai seperti pembaris, bikar atau jam randik.</span>
+        </button>
+        <button class="skill-card" onclick="openCard(this, 'predict')">
+          <div class="icon">💡</div>
+          <strong>Meramal</strong>
+          <span>Buat jangkaan berdasarkan pemerhatian atau pengalaman lepas.</span>
+        </button>
+        <button class="skill-card" onclick="openCard(this, 'record')">
+          <div class="icon">📝</div>
+          <strong>Mencatat</strong>
+          <span>Tulis keputusan dalam jadual, gambar rajah atau nota ringkas.</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="mission">
+      <div class="mission-panel">
+        <h2>Misi Pemerhatian</h2>
+        <p>Pilih perkara yang kamu boleh perhatikan pada tumbuhan ini.</p>
+        <div class="checklist">
+          <label class="check"><input type="checkbox" onchange="tickSound()"> Warna daun</label>
+          <label class="check"><input type="checkbox" onchange="tickSound()"> Bilangan daun</label>
+          <label class="check"><input type="checkbox" onchange="tickSound()"> Saiz batang</label>
+          <label class="check"><input type="checkbox" onchange="tickSound()"> Bentuk daun</label>
+        </div>
+      </div>
+      <div class="specimen" aria-label="Gambar tumbuhan untuk aktiviti pemerhatian">
+        <div class="magnifier"></div>
+        <div class="plant">
+          <div class="stem"></div>
+          <div class="leaf one"></div>
+          <div class="leaf two"></div>
+          <div class="leaf three"></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Pusat Kuiz Saintis Muda</h2>
+      <div class="quiz-top">
+        <div class="quiz-pill" id="quizCount">Soalan 1 / 10</div>
+        <div class="quiz-pill" id="scoreBoard">Markah: 0</div>
+      </div>
+      <p class="quiz-question" id="quizQuestion"></p>
+      <div class="quiz-options" id="quizOptions"></div>
+      <div class="feedback" id="feedback" aria-live="polite"></div>
+      <button class="next-btn" id="nextQuiz" onclick="nextQuestion()">Soalan Seterusnya</button>
+    </section>
+
+    <section>
+      <h2>Ingat Sebelum Eksperimen</h2>
+      <div class="skills-grid">
+        <div class="skill-card" style="background: linear-gradient(160deg, #0f9d58, #7bd88f);">
+          <div class="icon">🧼</div>
+          <strong>Jaga Kebersihan</strong>
+          <span style="display:block">Kemas tempat kerja selepas aktiviti.</span>
+        </div>
+        <div class="skill-card" style="background: linear-gradient(160deg, #f29900, #ffd84d); color:#3b2b00;">
+          <div class="icon">👀</div>
+          <strong>Berhati-hati</strong>
+          <span style="display:block; color:#3b2b00">Perhatikan arahan guru sebelum menggunakan alat.</span>
+        </div>
+        <div class="skill-card" style="background: linear-gradient(160deg, #2777d9, #6dd5fa);">
+          <div class="icon">🤝</div>
+          <strong>Bekerjasama</strong>
+          <span style="display:block">Bincang dan kongsi tugas bersama rakan.</span>
+        </div>
+        <div class="skill-card" style="background: linear-gradient(160deg, #ff6b5e, #ff9a9e);">
+          <div class="icon">📚</div>
+          <strong>Catat Bukti</strong>
+          <span style="display:block">Tulis pemerhatian supaya keputusan mudah dibandingkan.</span>
+        </div>
+      </div>
+    </section>
+
+    <p class="footer-note">
+      Rujukan kandungan: tema umum Unit 1 Buku Teks Sains KSSR/KPM tentang kemahiran saintifik,
+      termasuk kemahiran proses sains, kemahiran manipulatif, sikap saintifik dan amalan keselamatan.
+      Teks ini dipersembahkan semula sebagai aktiviti ringkas, bukan salinan buku teks.
+    </p>
+  </main>
+
+  <script>
+    let soundOn = true;
+    let audioContext;
+
+    function getAudio() {
+      audioContext ||= new (window.AudioContext || window.webkitAudioContext)();
+      return audioContext;
+    }
+
+    function playTone(frequency, duration, type = "sine") {
+      if (!soundOn) return;
+      const ctx = getAudio();
+      const oscillator = ctx.createOscillator();
+      const gain = ctx.createGain();
+      oscillator.type = type;
+      oscillator.frequency.value = frequency;
+      gain.gain.setValueAtTime(0.001, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.18, ctx.currentTime + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
+      oscillator.connect(gain);
+      gain.connect(ctx.destination);
+      oscillator.start();
+      oscillator.stop(ctx.currentTime + duration + 0.02);
+    }
+
+    function toggleSound() {
+      soundOn = !soundOn;
+      document.getElementById("soundToggle").textContent = `Bunyi: ${soundOn ? "Hidup" : "Tutup"}`;
+      if (soundOn) playTone(660, .12, "triangle");
+    }
+
+    function jumpToActivity() {
+      playTone(523, .12, "triangle");
+      document.getElementById("activity").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function openCard(card) {
+      document.querySelectorAll(".skill-card").forEach(item => {
+        if (item.tagName === "BUTTON" && item !== card) item.classList.remove("open");
+      });
+      card.classList.toggle("open");
+      playTone(card.classList.contains("open") ? 620 : 360, .11, "triangle");
+    }
+
+    function tickSound() {
+      playTone(760, .08, "square");
+      setTimeout(() => playTone(920, .08, "triangle"), 70);
+    }
+
+    const quiz = [
+      {
+        question: "Apakah alat paling sesuai untuk mengukur panjang pensel?",
+        options: ["Bikar", "Pembaris", "Magnet", "Termometer"],
+        answer: "Pembaris",
+        feedback: "Bagus! Pembaris digunakan untuk mengukur panjang."
+      },
+      {
+        question: "Kemahiran apakah yang digunakan apabila murid melihat warna dan bentuk daun?",
+        options: ["Memerhati", "Meramal", "Mengelas", "Membuat hipotesis"],
+        answer: "Memerhati",
+        feedback: "Tepat! Memerhati menggunakan deria untuk mengumpul maklumat."
+      },
+      {
+        question: "Apakah yang perlu dibuat supaya keputusan penyiasatan mudah dibandingkan?",
+        options: ["Bermain dahulu", "Mencatat data", "Meneka jawapan", "Menukar alat"],
+        answer: "Mencatat data",
+        feedback: "Ya! Data perlu dicatat supaya keputusan jelas dan boleh dibandingkan."
+      },
+      {
+        question: "Jika ais diletakkan di tempat panas, apakah ramalan yang munasabah?",
+        options: ["Ais bertambah besar", "Ais mencair", "Ais menjadi batu", "Ais bertukar warna ungu"],
+        answer: "Ais mencair",
+        feedback: "Betul! Ramalan dibuat berdasarkan pengetahuan dan pemerhatian."
+      },
+      {
+        question: "Alat manakah sesuai untuk menyukat isi padu air?",
+        options: ["Bikar", "Gunting", "Magnet", "Pembesar suara"],
+        answer: "Bikar",
+        feedback: "Pandai! Bikar boleh digunakan untuk menyukat cecair."
+      },
+      {
+        question: "Apakah sikap saintifik yang baik semasa menjalankan aktiviti kumpulan?",
+        options: ["Berebut alat", "Bekerjasama", "Menyembunyikan data", "Mengabaikan arahan"],
+        answer: "Bekerjasama",
+        feedback: "Bagus! Saintis muda perlu bekerjasama dan berkongsi tugas."
+      },
+      {
+        question: "Apakah tindakan selamat sebelum menggunakan alat sains?",
+        options: ["Baca dan dengar arahan guru", "Terus mencuba tanpa izin", "Berlari di bilik sains", "Rasa semua bahan"],
+        answer: "Baca dan dengar arahan guru",
+        feedback: "Betul! Arahan guru membantu aktiviti berjalan dengan selamat."
+      },
+      {
+        question: "Mengasingkan objek mengikut warna, bentuk atau saiz dipanggil apa?",
+        options: ["Mengelas", "Menyanyi", "Mencairkan", "Menolak"],
+        answer: "Mengelas",
+        feedback: "Tepat! Mengelas bermaksud mengumpulkan objek berdasarkan ciri yang sama."
+      },
+      {
+        question: "Apakah deria yang digunakan untuk mengenal pasti bunyi loceng?",
+        options: ["Pendengaran", "Penglihatan", "Rasa", "Sentuhan"],
+        answer: "Pendengaran",
+        feedback: "Ya! Bunyi dikenal pasti menggunakan deria pendengaran."
+      },
+      {
+        question: "Selepas selesai eksperimen, apakah amalan manipulatif yang baik?",
+        options: ["Biarkan meja bersepah", "Kemas dan simpan alat", "Campak alat ke lantai", "Simpan makanan di atas meja eksperimen"],
+        answer: "Kemas dan simpan alat",
+        feedback: "Hebat! Alat perlu dikemas dan disimpan dengan betul."
+      }
+    ];
+
+    let currentQuestion = 0;
+    let score = 0;
+    let answered = false;
+
+    function renderQuiz() {
+      const item = quiz[currentQuestion];
+      answered = false;
+      document.getElementById("quizCount").textContent = `Soalan ${currentQuestion + 1} / ${quiz.length}`;
+      document.getElementById("scoreBoard").textContent = `Markah: ${score}`;
+      document.getElementById("quizQuestion").textContent = item.question;
+      document.getElementById("feedback").textContent = "";
+      document.getElementById("nextQuiz").classList.remove("show");
+
+      const options = document.getElementById("quizOptions");
+      options.innerHTML = "";
+      item.options.forEach(optionText => {
+        const button = document.createElement("button");
+        button.className = "option";
+        button.textContent = optionText;
+        button.onclick = () => answer(button, optionText);
+        options.appendChild(button);
+      });
+    }
+
+    function answer(button, selected) {
+      if (answered) return;
+      answered = true;
+      const item = quiz[currentQuestion];
+      const isCorrect = selected === item.answer;
+      document.querySelectorAll("#quizOptions .option").forEach(option => {
+        option.disabled = true;
+        if (option.textContent === item.answer) option.classList.add("correct");
+      });
+      if (!isCorrect) button.classList.add("wrong");
+      const feedback = document.getElementById("feedback");
+      if (isCorrect) {
+        score += 1;
+        document.getElementById("scoreBoard").textContent = `Markah: ${score}`;
+        feedback.textContent = item.feedback;
+        playTone(660, .1, "triangle");
+        setTimeout(() => playTone(880, .12, "triangle"), 90);
+      } else {
+        feedback.textContent = `Cuba lagi. Jawapan yang betul ialah: ${item.answer}.`;
+        playTone(180, .18, "sawtooth");
+      }
+      const next = document.getElementById("nextQuiz");
+      next.textContent = currentQuestion === quiz.length - 1 ? "Lihat Keputusan" : "Soalan Seterusnya";
+      next.classList.add("show");
+    }
+
+    function nextQuestion() {
+      playTone(523, .1, "triangle");
+      if (currentQuestion < quiz.length - 1) {
+        currentQuestion += 1;
+        renderQuiz();
+        return;
+      }
+
+      const percent = Math.round((score / quiz.length) * 100);
+      document.getElementById("quizCount").textContent = "Kuiz Tamat";
+      document.getElementById("quizQuestion").textContent = `Tahniah! Kamu mendapat ${score} daripada ${quiz.length} markah (${percent}%).`;
+      document.getElementById("quizOptions").innerHTML = "";
+      document.getElementById("feedback").textContent = percent >= 70
+        ? "Cemerlang, saintis muda! Kamu sudah menguasai asas kemahiran saintifik."
+        : "Bagus kerana mencuba. Ulang sekali lagi untuk kuatkan ingatan.";
+      const next = document.getElementById("nextQuiz");
+      next.textContent = "Ulang Kuiz";
+      next.classList.add("show");
+      next.onclick = restartQuiz;
+    }
+
+    function restartQuiz() {
+      currentQuestion = 0;
+      score = 0;
+      document.getElementById("nextQuiz").onclick = nextQuestion;
+      renderQuiz();
+      playTone(760, .1, "triangle");
+    }
+
+    renderQuiz();
+  </script>
+</body>
+</html>
